@@ -1,0 +1,20 @@
+# Python and editor files
+.venv/
+venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+.env
+
+# Local / restricted source datasets
+/data/raw/
+/data/processed/
+/data/synthetic/
+/batch_output_final/
+/minute_band_cache/
+*.parquet
+*.wav
+*.zip
+
+# Temporary files
+*.tmp

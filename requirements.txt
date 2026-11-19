@@ -1,0 +1,9 @@
+numpy
+pandas
+scipy
+pyarrow
+matplotlib
+scikit-learn
+xgboost
+ipykernel
+jupyter
