@@ -7,3 +7,5 @@ scikit-learn
 xgboost
 ipykernel
 jupyter
+duckdb
+soundfile
