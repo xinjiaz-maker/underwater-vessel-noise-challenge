@@ -69,6 +69,49 @@ The modeling notebook investigates:
 
 Metrics from local synthetic experiments are **not official Zindi leaderboard scores**. We select models using validation data and distinguish these findings from evaluation on unseen vessels or the competition's hidden test set. Refer to notebook outputs and `results/` for numerical findings; some experiments may be revised before final submission.
 
+## Data Download & Setup
+
+The datasets required to run this project are stored separately from GitHub due to their size.
+
+**Google Drive:**  
+https://drive.google.com/drive/folders/1rton9Lrv2pnh2oiLZq2ThJiWkXDsFrrC
+
+### 1. Download the synthetic training data
+
+Navigate to `VTUAD/batch_output_final/` in Google Drive and download:
+
+- `vtuad_synthetic_final.parquet`
+- `vtuad_synthetic_final_manifest.csv`
+- `vtuad_synthetic_final_qc.csv`
+
+### 2. Organize the files
+
+Place these files in the following directory within the downloaded GitHub repository:
+
+```
+data/synthetic/
+├── vtuad_synthetic_final.parquet
+├── vtuad_synthetic_final_manifest.csv
+└── vtuad_synthetic_final_qc.csv
+```
+
+### 3. Install dependencies
+
+From the repository root, run:
+
+```bash
+python3 -m pip install -r requirements.txt
+```
+
+### 4. Run feature engineering
+
+```bash
+python notebooks/06_temporal_feature_engineering.py
+python notebooks/08_spectral_feature_engineering.py
+```
+
+The synthetic dataset is used for feature engineering and model training. Reproducing the earlier raw-data preparation and full VTUAD synthesis stages requires additional source data and setup.
+
 ## Limitations
 
 - Targets reflect synthetic mixing assumptions rather than verified physical-acoustic ground truth.
