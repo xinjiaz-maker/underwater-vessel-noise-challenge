@@ -2,7 +2,7 @@
 
 This package preserves the original model logic, feature engineering formulas, hyperparameters, and source formatting. Only file paths, one intermediate file save, and two required packages have been changed. The existing historical evaluation numbers are **unchanged** and must not be presented as newly recomputed results.
 
-此版本不改变你们的模型、算法、特征公式和代码风格。只修复读取文件路径、保存 06→08 所需的中间文件，并补充两个依赖。
+
 
 ## Required data
 
