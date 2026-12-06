@@ -6,8 +6,8 @@ from sklearn.pipeline import Pipeline
 from sklearn.impute import SimpleImputer
 from sklearn.metrics import mean_squared_error, mean_absolute_error
 
-project_dir = Path(__file__).resolve().parent
-data = pd.read_parquet(project_dir / "vtuad_synthetic_final.parquet")
+project_dir = Path(__file__).resolve().parent.parent
+data = pd.read_parquet(project_dir / "data" / "synthetic" / "vtuad_synthetic_final.parquet")
 print(data.shape)
 
 def build_temporal_features(data):
@@ -35,6 +35,9 @@ def build_temporal_features(data):
     return temporal
 
 temporal_features = build_temporal_features(data)
+temporal_path = project_dir / "data" / "processed" / "temporal_features.parquet"
+temporal_path.parent.mkdir(parents=True, exist_ok=True)
+temporal_features.to_parquet(temporal_path, index=False)
 print("Feature table shape:", temporal_features.shape)
 print(temporal_features.head())
 print(temporal_features.isna().sum().sort_values(ascending=False).head())
@@ -52,7 +55,7 @@ print("Baseline features:", X_baseline.shape)
 print("Temporal features:", X_temporal.shape)
 print("Target:", y.shape)
 
-manifest = pd.read_csv("vtuad_synthetic_final_manifest.csv")
+manifest = pd.read_csv(project_dir / "data" / "synthetic" / "vtuad_synthetic_final_manifest.csv")
 print("Manifest shape:", manifest.shape)
 print("\nManifest columns:")
 print(manifest.columns.tolist())
