@@ -6,6 +6,8 @@ from sklearn.pipeline import Pipeline
 from sklearn.impute import SimpleImputer
 from sklearn.metrics import mean_squared_error, mean_absolute_error
 
+project_dir = Path(__file__).resolve().parent.parent
+
 def build_spectral_features(data):
     bands = sorted([c.replace("m01_TOL_", "") for c in data.columns if c.startswith("m01_TOL_")], key=float)
     frequencies = np.array([float(b) for b in bands])
@@ -28,7 +30,7 @@ def build_spectral_features(data):
     entropy = -np.sum(shares * np.log(safe_shares), axis=1)/np.log(len(bands))
     return pd.DataFrame({"spectral_centroid": centroid, "spectral_spread": spread, "spectral_entropy": entropy}, index=data.index)
 
-data = pd.read_parquet(Path("vtuad_synthetic_final.parquet"))
+data = pd.read_parquet(project_dir / "data" / "synthetic" / "vtuad_synthetic_final.parquet")
 spectral_features = build_spectral_features(data)
 print("Original dataset:", data.shape)
 print("Spectral features:", spectral_features.shape)
@@ -38,7 +40,7 @@ print("Infinite values:", np.isinf(spectral_features.to_numpy()).sum())
 print("\nSpectral feature summary:")
 print(spectral_features.describe())
 
-temporal_features = pd.read_parquet("temporal_features.parquet")
+temporal_features = pd.read_parquet(project_dir / "data" / "processed" / "temporal_features.parquet")
 print("Temporal features:", temporal_features.shape)
 acoustic_cols = [col for col in data.columns if col.startswith("m") and "_TOL_" in col]
 X_baseline = data[acoustic_cols].copy()
@@ -50,7 +52,7 @@ print("Baseline:", X_baseline.shape)
 print("Spectral:", X_spectral.shape)
 print("Temporal:", X_temporal.shape)
 print("Combined:", X_combined.shape)
-manifest = pd.read_csv("vtuad_synthetic_final_manifest.csv")
+manifest = pd.read_csv(project_dir / "data" / "synthetic" / "vtuad_synthetic_final_manifest.csv")
 assert data["sample_id"].astype(str).reset_index(drop=True).equals(manifest["sample_id"].astype(str).reset_index(drop=True)), "Manifest and acoustic data are not aligned!"
 VAL_SITE = "13 Saldhana Bay"
 TEST_SITE = "5 St Croix Island"
