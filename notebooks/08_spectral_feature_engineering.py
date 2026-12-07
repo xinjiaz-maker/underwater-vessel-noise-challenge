@@ -111,5 +111,7 @@ print(f"\nTest RMSE improvement: {improvement:.2f}%")
 results = pd.DataFrame([["Baseline", 375, 0.164482, 0.129821, 0.161955, 0.126873], ["Temporal", 450, 0.126262, 0.089502, None, None], ["Spectral", 378, 0.155931, 0.110883, None, None], ["Temporal + Spectral", 453, 0.099761, 0.065954, 0.095518, 0.061792]], columns=["Model", "Features", "Validation_RMSE", "Validation_MAE", "Test_RMSE", "Test_MAE"])
 results["Validation_RMSE_Improvement_Pct"] = ((0.164482 - results["Validation_RMSE"]) / 0.164482)*100
 results["Test_RMSE_Improvement_Pct"] = ((0.161955 - results["Test_RMSE"]) / 0.161955) * 100
-results.to_csv("feature_engineering_results.csv", index=False)
+results_dir = project_dir / "results"
+results_dir.mkdir(parents=True, exist_ok=True)
+results.to_csv(results_dir / "feature_engineering_results.csv", index=False)
 print("Results CSV created successfully!")
