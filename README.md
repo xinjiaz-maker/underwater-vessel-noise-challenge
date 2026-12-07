@@ -55,6 +55,24 @@ Then open `modeling/DSCI550_Vessel_Noise_Modeling_Starter.ipynb` in VS Code. If 
 
 **Reproducibility note:** Some data-generation notebooks were developed in different local directory layouts. Verify and update their file paths before claiming an end-to-end `Run All` works from a fresh clone. Do not regenerate synthetic data unless input access, permissions, and path dependencies are established.
 
+### Combined Feature Engineering
+
+The notebook `notebooks/07_spectral_features_vtuad.ipynb`
+independently generates temporal, spectral, and statistical
+features from the VTUAD synthetic dataset.
+
+To run the notebook:
+
+1. Download the VTUAD synthetic dataset and manifest.
+2. Update `vtuad_folder` to match your local dataset path.
+3. Restart the kernel and run all cells.
+
+The notebook does not require running the individual temporal
+or spectral feature engineering scripts beforehand.
+
+Comparison tables and evaluation figures are saved in
+`results/spectral_results_Chloe/`.
+
 ## Models and evaluation
 
 The modeling notebook investigates:
@@ -111,6 +129,44 @@ python notebooks/08_spectral_feature_engineering.py
 ```
 
 The synthetic dataset is used for feature engineering and model training. Reproducing the earlier raw-data preparation and full VTUAD synthesis stages requires additional source data and setup.
+
+### Combined Feature Engineering Results
+
+We compared six feature combinations using consistent
+XGBoost settings and the same validation site.
+
+| Feature combination | Features | Validation RMSE |
+|---|---:|---:|
+| Raw measurements | 375 | 0.1645 |
+| Raw + temporal | 450 | 0.1263 |
+| Raw + Chloe's features | 505 | 0.0981 |
+| Raw + temporal + Chloe's features | 580 | 0.0854 |
+| Raw + Joy's full feature set | 453 | 0.0994 |
+| All features combined | 583 | 0.0848 |
+
+The combined 583-feature model achieved a 48.4% reduction
+in validation RMSE compared with the raw measurements.
+
+![Feature comparison](results/spectral_results_Chloe/feature_set_comparison.png)
+- [Combined Feature Engineering Notebook](notebooks/07_spectral_features_vtuad.ipynb)
+- [Combined Feature Engineering Results](results/spectral_results_Chloe/)
+
+### Generalization to Unfamiliar Vessels
+
+An additional experiment held out 20% of vessel identities
+to investigate generalization to unfamiliar vessels.
+
+The combined 580-feature model achieved the lowest RMSE
+of 0.1025 on unfamiliar vessel windows among the four
+feature combinations evaluated.
+
+![Vessel generalization](results/spectral_results_Chloe/seen_vs_unseen_vessels.png)
+
+The 583-feature model requires further evaluation on
+held-out sites and unfamiliar vessels.
+
+These results are based on synthetic acoustic mixtures
+and are not official competition leaderboard scores.
 
 ## Limitations
 
