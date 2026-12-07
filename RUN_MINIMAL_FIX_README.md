@@ -36,7 +36,7 @@ python notebooks/08_spectral_feature_engineering.py
 ```
 
 - **06** reads `data/synthetic/vtuad_synthetic_final.parquet` and saves `data/processed/temporal_features.parquet`. It also saves `results/temporal_ablation_results.csv` when run from the repository root.
-- **08** reads the original synthetic dataset, its manifest, and the temporal feature file produced by 06. It prints evaluation results and saves `feature_engineering_results.csv` in the **current working directory** (the repository root when run as shown above).
+- **08** reads the original synthetic dataset, its manifest, and the temporal feature file produced by 06. It prints evaluation results and saves `feature_engineering_results.csv` in the **repository's `results/` directory**.
 - The pipeline is designed to align temporal features with the original parquet data by row order. Do not independently reorder or replace the underlying data between steps.
 
 ## Running the updated notebooks
